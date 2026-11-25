@@ -1,16 +1,106 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb"><title>Manuale – Eventi in Città</title><style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f7fb;line-height:1.65}body{margin:0;padding:24px}.wrap{max-width:900px;margin:auto;background:#fff;padding:clamp(22px,5vw,54px);border:1px solid #dce4ee;border-radius:16px;box-shadow:0 3px 12px #0f172a08}h1,h2,h3{line-height:1.25;color:#16336c}h1{font-size:2.2rem;margin-top:0}h2{margin-top:2.1em;border-bottom:1px solid #dce4ee;padding-bottom:.35em}a{color:#1d4ed8}.note{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:9px}.steps li{margin:.5em 0}ul,ol{padding-left:1.5rem;margin:.8em 0 1rem}li{padding-left:.15rem;margin:.45em 0;text-align:left}code{background:#eef4fb;padding:2px 5px;border-radius:4px}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:24px}.top a{font-weight:700}</style></head><body><article class="wrap">
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" id="themeColorMeta">
+<title>Manuale – Eventi in Città</title>
+<script>
+(function(){
+  try{
+    var saved=localStorage.getItem('eventi_theme_v1');
+    var dark=saved==='dark'||(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if(dark){
+      document.documentElement.dataset.theme='dark';
+      var m=document.getElementById('themeColorMeta');
+      if(m)m.setAttribute('content','#0f172a');
+    }
+  }catch(e){}
+})();
+</script>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#172033;--h:#16336c;--border:#dce4ee;--link:#1d4ed8;--note-bg:#fffbeb;--note-border:#fde68a;--code-bg:#eef4fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.65}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--h:#93c5fd;--border:#334155;--link:#60a5fa;--note-bg:#422006;--note-border:#92400e;--code-bg:#0f172a}
+body{margin:0;padding:24px;background:var(--bg);color:var(--text)}
+.wrap{max-width:900px;margin:auto;background:var(--card);padding:clamp(22px,5vw,54px);border:1px solid var(--border);border-radius:16px;box-shadow:0 3px 12px rgba(15,23,42,.08)}
+h1,h2,h3{line-height:1.25;color:var(--h)}
+h1{font-size:2.2rem;margin-top:0}
+h2{margin-top:2.1em;border-bottom:1px solid var(--border);padding-bottom:.35em}
+a{color:var(--link)}
+.note{background:var(--note-bg);border:1px solid var(--note-border);padding:14px;border-radius:9px}
+ul,ol{padding-left:1.5rem;margin:.8em 0 1rem}
+li{padding-left:.15rem;margin:.45em 0;text-align:left}
+code{background:var(--code-bg);padding:2px 5px;border-radius:4px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.top a{font-weight:700}
+</style>
+</head>
+<body>
+<article class="wrap">
 <div class="top"><a href="./index.html">← Torna a Eventi in Città</a><span>Manuale utente</span></div>
-<h1>Eventi in Città</h1><p>Guida completa alle funzioni, all’installazione e all’uso dell’app.</p>
-<div class="note"><strong>Requisiti:</strong> per le ricerche Gemini, le mappe interattive e l’installazione PWA apri l’app dal suo indirizzo HTTPS su GitHub Pages. Il file aperto direttamente dal computer (<code>file://</code>) consente l’uso locale delle funzioni e dei dati già salvati, ma non può registrare un service worker né caricare la mappa interattiva OpenStreetMap.</div>
-<h2>1. Inserire e conservare la chiave API</h2><p>Premi il pulsante <strong>API Key</strong> nell’intestazione, oppure il collegamento <strong>la tua chiave API personale</strong> nel riquadro giallo. Inserisci o aggiorna la chiave e premi <strong>Salva API key</strong>: viene conservata nel browser e nel dominio correnti. Dopo il salvataggio, il pulsante in alto mostra <strong>API Key ✓</strong>; riaprendo la finestra, il campo contiene la chiave salvata e compare il messaggio di conferma. Il collegamento “Ottieni una chiave API in Google AI Studio” apre la pagina ufficiale per crearla.</p><p>Ogni utente deve inserire la propria chiave. La chiave resta nel browser dell’utente e le richieste consumano la sua quota Gemini; non inserirla nel repository e non condividerla. Quando l’app viene spostata dal file locale a GitHub Pages, il nuovo dominio ha una memoria browser distinta: potrebbe essere necessario inserire di nuovo la chiave una volta.</p>
-<h2>2. Cercare gli eventi</h2><ul><li><strong>Città di riferimento:</strong> indica la città da cui partire. L’ultima scelta viene ricordata sul dispositivo.</li><li><strong>Raggio indicativo:</strong> suggerisce a Gemini l’area da esplorare. Non è un filtro rigido; in mappa le distanze possono essere stimate quando le coordinate sono disponibili.</li><li><strong>Categoria:</strong> seleziona una categoria preferita o lascia “Tutte le categorie”.</li><li><strong>Modalità veloce:</strong> usa una richiesta. Se il servizio non è disponibile, viene chiesta conferma prima di provare una soluzione alternativa e la scelta viene salvata.</li><li><strong>Modalità standard:</strong> esegue tre ricerche tematiche in sequenza. Se il servizio non è disponibile, viene chiesta conferma prima di provare una soluzione alternativa e la scelta viene salvata. Dal 1° dicembre 2026 appare una conferma prima del cambio automatico applicato da Google; se annulli, non vengono inviate richieste.</li><li><strong>Periodo:</strong> limita gli eventi ai prossimi 7, 14 o 30 giorni.</li><li><strong>Numero massimo complessivo:</strong> dopo aver unito e deduplicato i risultati, l’app mostra al massimo il numero scelto.</li></ul><p>Premi <strong>Cerca eventi</strong>. Se la stessa combinazione di città e filtri è già stata cercata in giornata, l’app può riusare i risultati salvati senza chiamare Gemini. <strong>Nuova ricerca</strong> ignora questa cache e avvia una nuova ricerca.</p><p><strong>Statistiche:</strong> accessi e ricerche avviate sono visibili nel pannello Umami, nella pagina del sito e nella sezione Events. Al servizio viene inviato soltanto il segnale di ricerca avviata, senza chiave API, città o testo cercato.</p><p>Google applica limiti e quote al progetto associato alla chiave API. Gli errori di quota restituiti dal servizio interrompono la ricerca; consulta Google AI Studio per i dettagli.</p>
-<h2>3. Leggere i risultati e verificare le fonti</h2><p>Ogni scheda mostra titolo, data, orario quando disponibile, luogo, categoria, descrizione e indicazione sullo stato della fonte. L’app apre un link diretto solo se il collegamento è presente nei risultati Google e il titolo della pagina è compatibile con l’evento. Negli altri casi <strong>Cerca la fonte</strong> o <strong>Altri dettagli</strong> aprono una ricerca web per titolo, luogo e città. Verifica sempre data, organizzatore, luogo e disponibilità con la pagina dell’organizzatore: i risultati automatici possono essere incompleti o cambiare.</p>
-<h2>4. Viste, filtri e preferiti</h2><ul><li><strong>Eventi:</strong> schede degli appuntamenti trovati.</li><li><strong>Calendario:</strong> raggruppa gli eventi per giorno; il titolo apre la fonte verificata oppure una ricerca web.</li><li><strong>Mappa:</strong> mostra i marker quando le coordinate si trovano. Se l’app è aperta da GitHub Pages HTTPS, usa la mappa interattiva. Nel file locale mostra le schede con link alla mappa per evitare i riquadri bloccati.</li><li><strong>Preferiti:</strong> premi la stella su una scheda per salvare o rimuovere un evento. I preferiti restano nel browser e nell’origine corrente.</li><li><strong>Archivio ricerche:</strong> conserva fino alle ultime 20 ricerche riuscite sul dispositivo. “Apri” ripristina gli eventi archiviati; “Elimina” rimuove una ricerca e “Svuota archivio” elimina l’intero archivio.</li><li><strong>Importa file JSON:</strong> aggiunge all’archivio gli eventi esportati dall’app oppure le ricerche contenute in un oggetto o elenco con campo <code>events</code>. Il file deve contenere titoli e date riconoscibili. Nell’archivio, il titolo usa il nome del file senza estensione; se il file contiene più ricerche, al nome si aggiunge la città. L’importazione conserva fino a 20 ricerche e i collegamenti importati vengono trattati come non verificati.</li></ul><p>La barra dei filtri permette di cercare parole in titolo, luogo e descrizione, e filtrare per categoria o giorno. Svuota la parola chiave e reimposta i menu per tornare a tutti i risultati.</p>
-<h2>5. Condivisione ed esportazione</h2><ul><li><strong>WhatsApp:</strong> prepara un testo con gli eventi attualmente visibili e apre WhatsApp/Web.</li><li><strong>JSON:</strong> scarica i dati degli eventi visibili in formato JSON.</li><li><strong>Calendario ICS:</strong> scarica un file importabile nei calendari. Gli eventi con orario hanno durata indicativa di due ore; quelli senza orario vengono esportati come eventi di giornata intera.</li><li><strong>Stampa / PDF:</strong> apre la stampa del browser; scegli “Salva come PDF” nella destinazione.</li></ul>
-<h2>6. Installare la PWA</h2><p>Apri l’app dal suo indirizzo HTTPS. Il pulsante <strong>Installa app</strong> appare solo quando il browser conferma che può avviare l’installazione; resta nascosto quando l’app è già aperta nella finestra PWA. Su iPhone/iPad, in Safari usa <strong>Condividi → Aggiungi alla schermata Home</strong>. Se non compare il pulsante, usa il menu del browser per installare o aggiungere l’app alla schermata Home. La disponibilità dipende da browser e dispositivo.</p><p>La PWA apre l’app in una finestra autonoma e conserva i dati sul dispositivo. La cache offline contiene la pagina, il manifest, le icone e questo manuale; le ricerche nuove, la geocodifica, le mappe e le librerie caricate da CDN richiedono connessione. Gli ultimi risultati e le preferenze già memorizzati possono restare disponibili offline.</p>
-<h2>7. Aggiornamenti</h2><p>Quando viene pubblicato un service worker nuovo, il browser lo scarica in background. L’app mostra il riquadro <strong>È disponibile una nuova versione</strong>. Premi <strong>Aggiorna ora</strong> per attivarla e ricaricare l’app; <strong>Più tardi</strong> rimanda l’aggiornamento. Il controllo viene ripetuto all’apertura, quando la finestra torna attiva, alla riconnessione e periodicamente mentre è aperta. Se l’avviso non appare, controlla di aver pubblicato tutti i file, incrementato <code>CACHE_VERSION</code> e ricarica l’app quando sei online.</p>
-<h2>8. Risoluzione dei problemi</h2><ul><li><strong>Errore API o chiave:</strong> riapri il pannello API, verifica la chiave e lo stato/limite del progetto in AI Studio.</li><li><strong>Quota superata:</strong> attendi il ripristino del limite o controlla quota e piano dell’account. Il contatore locale è soltanto indicativo.</li><li><strong>Mappa bloccata nel file locale:</strong> è previsto; usa la versione HTTPS pubblicata su GitHub Pages.</li><li><strong>Installazione non disponibile:</strong> apri l’indirizzo HTTPS, aggiorna il browser e prova il menu “Installa app”.</li><li><strong>Nuova versione non rilevata:</strong> verifica i file pubblicati e <code>CACHE_VERSION</code>, poi riapri l’app online. Il browser può mantenere la versione attuale finché non attivi “Aggiorna ora”.</li><li><strong>Archivio vuoto:</strong> l’archivio è locale al browser e all’indirizzo dell’app; non si sincronizza fra dispositivi o fra <code>file://</code> e GitHub Pages.</li></ul>
-<p class="note"><strong>Privacy pratica:</strong> l’app salva chiave API, città, cache, preferiti e archivio nel browser. Usa il tuo dispositivo personale e non inserire la chiave API in file o repository pubblici.</p>
-</article></body></html>
+<h1>Eventi in Città</h1>
+<p>Guida completa alle funzioni, all’installazione e all’uso dell’app.</p>
+
+<div class="note"><strong>Requisiti:</strong> per le ricerche Gemini, la geolocalizzazione GPS, le mappe interattive e l’installazione PWA apri l’app dal suo indirizzo HTTPS su GitHub Pages. Il file aperto direttamente dal computer (<code>file://</code>) consente la consultazione locale dei dati già salvati, ma non può registrare un service worker, usare il GPS né caricare la mappa interattiva OpenStreetMap.</div>
+
+<h2>1. Inserire e conservare la chiave API</h2>
+<p>Premi il pulsante <strong>API Key</strong> nell’intestazione. Inserisci o aggiorna la chiave e premi <strong>Salva API key</strong> (oppure Invio): viene conservata nel browser e nel dominio correnti. Dopo il salvataggio, il pulsante in alto mostra <strong>API Key ✓</strong>; chiudendo la finestra senza salvare, la chiave precedente resta invariata. Il collegamento “Ottieni una chiave API in Google AI Studio” apre la pagina ufficiale per crearla.</p>
+<p>Ogni utente deve inserire la propria chiave. La chiave resta nel browser dell’utente e le richieste consumano la sua quota Gemini; non inserirla nel repository e non condividerla. Quando l’app viene aperta su un nuovo dominio (ad esempio da file locale a GitHub Pages), il browser usa una memoria separata e occorre reinserire la chiave una volta.</p>
+
+<h2>2. Cercare gli eventi</h2>
+<ul>
+  <li><strong>Città di riferimento e GPS:</strong> digita il nome della città (premi Invio per avviare subito la ricerca) oppure premi <strong>📍</strong> per rilevare il comune tramite GPS. Le ultime 5 città cercate compaiono come pulsanti rapidi sotto i campi.</li>
+  <li><strong>Raggio indicativo:</strong> suggerisce a Gemini l’area da esplorare. Non è un filtro rigido; in mappa le distanze vengono stimate quando le coordinate sono disponibili.</li>
+  <li><strong>Categoria:</strong> seleziona una categoria preferita o lascia “Tutte le categorie”.</li>
+  <li><strong>Modalità veloce:</strong> esegue una sola richiesta complessiva.</li>
+  <li><strong>Modalità standard:</strong> esegue tre ricerche tematiche in sequenza (Musica/arte, Gastronomia/mercati, Sport/cultura), mostrando l’avanzamento passo passo e il pulsante <strong>Annulla ricerca</strong> per interrompere in qualsiasi momento.</li>
+  <li><strong>Periodo:</strong> scegli tra <em>Oggi e domani</em>, <em>Questo weekend</em>, <em>Prossimi 7 / 14 / 30 giorni</em> oppure <em>Date personalizzate</em> (scegliendo inizio e fine).</li>
+  <li><strong>Numero massimo di eventi:</strong> scegli un limite (con selezione bilanciata tra i tre gruppi in modalità Standard) oppure <em>Tutti i risultati trovati</em>.</li>
+</ul>
+<p>Se il servizio Gemini configurato non è disponibile, l’app chiede conferma prima di passare a un’alternativa e salva la scelta. Dal 1° dicembre 2026 appare inoltre una conferma (in entrambe le modalità) prima del cambio automatico applicato da Google; se annulli, non viene inviata alcuna richiesta.</p>
+<p>Premi <strong>Cerca eventi</strong>. Se la stessa combinazione di città e filtri è già stata cercata in giornata, l’app riusa i risultati salvati senza consumare quota. <strong>Nuova ricerca</strong> ignora la cache giornaliera e avvia una nuova ricerca.</p>
+<p><strong>Statistiche:</strong> accessi e ricerche avviate sono visibili nel pannello Umami. Al servizio viene inviato soltanto il segnale di ricerca avviata, senza chiave API, città o testo cercato.</p>
+<p>Google applica limiti e quote al progetto associato alla chiave API. Gli errori di quota interrompono subito la ricerca; consulta Google AI Studio per i dettagli.</p>
+
+<h2>3. Leggere i risultati e verificare le fonti</h2>
+<p>Ogni scheda mostra titolo, data (con intervallo per gli eventi su più giorni), orario se disponibile, luogo, categoria, eventuali indicatori rapidi (<strong>Gratuito</strong> / A pagamento, <strong>Prenotazione</strong>, <strong>Al chiuso / All’aperto</strong>), descrizione e stato della fonte. L’app apre un link diretto solo se il collegamento è presente nei riferimenti Google e il titolo della pagina è compatibile con l’evento; negli altri casi <strong>Cerca la fonte</strong> o <strong>Altri dettagli</strong> aprono una ricerca web. Verifica sempre data, orario, luogo e disponibilità presso l’organizzatore.</p>
+<p>Su ogni singola scheda sono disponibili anche le azioni rapide <strong>📅 Google Cal</strong> (aggiunge il singolo evento a Google Calendar), <strong>⬇ .ics</strong> (scarica il calendario del singolo evento) e <strong>📤 Condividi</strong> (usa la condivisione nativa su smartphone o WhatsApp su desktop).</p>
+
+<h2>4. Viste, filtri, preferiti e archivio</h2>
+<ul>
+  <li><strong>Filtri rapidi e barra filtri:</strong> filtra subito per <em>Tutti</em>, <em>Oggi</em>, <em>Weekend</em> e <em>Solo gratuiti</em>, oltre a parola chiave, categoria e giorno (includendo tutti i giorni coperti dagli eventi multi-giorno).</li>
+  <li><strong>Eventi:</strong> schede complete degli appuntamenti trovati.</li>
+  <li><strong>Calendario:</strong> raggruppa gli eventi per giorno (mostrando su ogni giornata anche gli eventi di più giorni fino a una settimana).</li>
+  <li><strong>Mappa:</strong> mostra l’avanzamento della localizzazione e dispone pin colorati per categoria sulla mappa OpenStreetMap, con pulsante <strong>📍 La mia posizione</strong> e l’elenco separato degli eventuali eventi privi di coordinate.</li>
+  <li><strong>Preferiti:</strong> premi la stella su una scheda per salvarla. Nella scheda Preferiti gli eventi sono divisi tra <strong>In programma</strong> e <strong>Conclusi</strong> (con pulsante <em>Pulisci conclusi</em>); per ciascun evento puoi impostare lo stato (<em>Interessato</em> / <em>✓ Ci vado</em>), scrivere una nota personale, condividere o esportare in <code>.ics</code>.</li>
+  <li><strong>Archivio ricerche e backup completo:</strong> conserva le ultime 20 ricerche sul dispositivo. Con <strong>Esporta backup completo</strong> puoi salvare in un unico file JSON preferiti, archivio e città recenti (senza mai includere la chiave API). <strong>Importa JSON / Backup</strong> riconosce automaticamente sia i backup completi sia i file di eventi esportati dall’app; i collegamenti importati restano non verificati.</li>
+</ul>
+
+<h2>5. Condivisione, esportazione e tema</h2>
+<ul>
+  <li><strong>Condividi / WhatsApp:</strong> prepara il riepilogo degli eventi visibili e usa la condivisione nativa del dispositivo (su mobile) oppure WhatsApp/Web.</li>
+  <li><strong>JSON:</strong> scarica gli eventi visibili in formato JSON.</li>
+  <li><strong>Calendario ICS:</strong> scarica un file compatibile con i principali calendari (includendo eventi multi-giorno, note personali e solo link verificati).</li>
+  <li><strong>Stampa / PDF:</strong> apre la stampa del browser con layout chiaro ottimizzato (scegli “Salva come PDF” come destinazione).</li>
+  <li><strong>Tema chiaro / scuro:</strong> si adatta automaticamente alle impostazioni del dispositivo e può essere cambiato in qualsiasi momento con il pulsante <strong>🌙 Scuro / ☀️ Chiaro</strong> in alto.</li>
+</ul>
+
+<h2>6. Installare la PWA</h2>
+<p>Apri l’app dal suo indirizzo HTTPS. Il pulsante <strong>Installa app</strong> appare quando il browser consente l’installazione diretta e resta nascosto nella finestra PWA già installata. Su iPhone/iPad usa in Safari <strong>Condividi → Aggiungi alla schermata Home</strong>.</p>
+<p>La cache offline conserva la pagina principale, il manifest, le icone e questo manuale; nuove ricerche, GPS, mappe e librerie CDN richiedono connessione. Ultimi risultati, preferiti e archivio restano disponibili anche offline.</p>
+
+<h2>7. Aggiornamenti</h2>
+<p>Quando viene pubblicata una nuova versione con <code>CACHE_VERSION</code> incrementato in <code>service-worker.js</code>, l’app mostra il riquadro <strong>È disponibile una nuova versione</strong>. Premi <strong>Aggiorna ora</strong> per applicarla subito o <strong>Più tardi</strong> per rimandare.</p>
+
+<h2>8. Risoluzione dei problemi</h2>
+<ul>
+  <li><strong>Errore API o chiave:</strong> riapri il pannello API, verifica la chiave e premi <em>Salva API key</em>; controlla lo stato del progetto in Google AI Studio.</li>
+  <li><strong>Quota superata:</strong> attendi il ripristino del limite o verifica quota e piano del tuo account in Google AI Studio.</li>
+  <li><strong>Mappa o GPS non disponibili in locale:</strong> è normale con <code>file://</code>; usa la versione HTTPS su GitHub Pages.</li>
+  <li><strong>Archivio o preferiti vuoti su un altro dispositivo:</strong> i dati restano nel browser locale; usa <em>Esporta backup completo</em> e <em>Importa JSON / Backup</em> per trasferirli.</li>
+</ul>
+
+<p class="note"><strong>Privacy pratica:</strong> l’app salva chiave API, città, cache, preferiti e archivio esclusivamente nel browser locale. Usa il tuo dispositivo personale e non inserire mai la chiave API in file o repository pubblici.</p>
+</article>
+</body>
+</html>
