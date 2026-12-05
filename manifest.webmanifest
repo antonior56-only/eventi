@@ -1,4 +1,6 @@
 {
+  "id": "./",
+  "lang": "it",
   "name": "Eventi in Città",
   "short_name": "Eventi",
   "description": "Cerca e organizza eventi nella tua città.",

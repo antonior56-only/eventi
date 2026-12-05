@@ -51,11 +51,11 @@ code{background:var(--code-bg);padding:2px 5px;border-radius:4px}
 <ul>
   <li><strong>Città di riferimento e GPS:</strong> digita il nome della città (premi Invio per avviare subito la ricerca) oppure premi <strong>📍</strong> per rilevare il comune tramite GPS. Le ultime 5 città cercate compaiono come pulsanti rapidi sotto i campi.</li>
   <li><strong>Raggio indicativo:</strong> suggerisce a Gemini l’area da esplorare. Non è un filtro rigido; in mappa le distanze vengono stimate quando le coordinate sono disponibili.</li>
-  <li><strong>Categoria:</strong> seleziona una categoria preferita o lascia “Tutte le categorie”.</li>
+  <li><strong>Categoria preferita:</strong> suggerisce a Gemini una categoria prioritaria (i risultati possono includere anche altri eventi del gruppo) oppure lascia “Tutte le categorie”.</li>
   <li><strong>Modalità veloce:</strong> esegue una sola richiesta complessiva.</li>
   <li><strong>Modalità standard:</strong> esegue tre ricerche tematiche in sequenza (Musica/arte, Gastronomia/mercati, Sport/cultura), mostrando l’avanzamento passo passo e il pulsante <strong>Annulla ricerca</strong> per interrompere in qualsiasi momento.</li>
   <li><strong>Periodo:</strong> scegli tra <em>Oggi e domani</em>, <em>Questo weekend</em>, <em>Prossimi 7 / 14 / 30 giorni</em> oppure <em>Date personalizzate</em> (scegliendo inizio e fine).</li>
-  <li><strong>Numero massimo di eventi:</strong> scegli un limite (con selezione bilanciata tra i tre gruppi in modalità Standard) oppure <em>Tutti i risultati trovati</em>.</li>
+  <li><strong>Numero massimo di eventi:</strong> scegli un limite (con selezione bilanciata tra i tre gruppi in modalità Standard) oppure <em>Massimo disponibile (fino a 25/gruppo)</em>. Le impostazioni di ricerca vengono ricordate automaticamente sul dispositivo.</li>
 </ul>
 <p>Se il servizio Gemini configurato non è disponibile, l’app chiede conferma prima di passare a un’alternativa e salva la scelta. Dal 1° dicembre 2026 appare inoltre una conferma (in entrambe le modalità) prima del cambio automatico applicato da Google; se annulli, non viene inviata alcuna richiesta.</p>
 <p>Premi <strong>Cerca eventi</strong>. Se la stessa combinazione di città e filtri è già stata cercata in giornata, l’app riusa i risultati salvati senza consumare quota. <strong>Nuova ricerca</strong> ignora la cache giornaliera e avvia una nuova ricerca.</p>
@@ -71,7 +71,7 @@ code{background:var(--code-bg);padding:2px 5px;border-radius:4px}
   <li><strong>Filtri rapidi e barra filtri:</strong> filtra subito per <em>Tutti</em>, <em>Oggi</em>, <em>Weekend</em> e <em>Solo gratuiti</em>, oltre a parola chiave, categoria e giorno (includendo tutti i giorni coperti dagli eventi multi-giorno).</li>
   <li><strong>Eventi:</strong> schede complete degli appuntamenti trovati.</li>
   <li><strong>Calendario:</strong> raggruppa gli eventi per giorno (mostrando su ogni giornata anche gli eventi di più giorni fino a una settimana).</li>
-  <li><strong>Mappa:</strong> mostra l’avanzamento della localizzazione e dispone pin colorati per categoria sulla mappa OpenStreetMap, con pulsante <strong>📍 La mia posizione</strong> e l’elenco separato degli eventuali eventi privi di coordinate.</li>
+  <li><strong>Mappa:</strong> mostra l’avanzamento della localizzazione (con pulsante per interrompere e mostrare subito i punti già trovati), pin colorati per categoria con legenda, cerchio tratteggiato del raggio indicativo, pulsante <strong>📍 La mia posizione</strong> e l’elenco separato degli eventuali eventi privi di coordinate.</li>
   <li><strong>Preferiti:</strong> premi la stella su una scheda per salvarla. Nella scheda Preferiti gli eventi sono divisi tra <strong>In programma</strong> e <strong>Conclusi</strong> (con pulsante <em>Pulisci conclusi</em>); per ciascun evento puoi impostare lo stato (<em>Interessato</em> / <em>✓ Ci vado</em>), scrivere una nota personale, condividere o esportare in <code>.ics</code>.</li>
   <li><strong>Archivio ricerche e backup completo:</strong> conserva le ultime 20 ricerche sul dispositivo. Con <strong>Esporta backup completo</strong> puoi salvare in un unico file JSON preferiti, archivio e città recenti (senza mai includere la chiave API). <strong>Importa JSON / Backup</strong> riconosce automaticamente sia i backup completi sia i file di eventi esportati dall’app; i collegamenti importati restano non verificati.</li>
 </ul>
@@ -81,7 +81,7 @@ code{background:var(--code-bg);padding:2px 5px;border-radius:4px}
   <li><strong>Condividi / WhatsApp:</strong> prepara il riepilogo degli eventi visibili e usa la condivisione nativa del dispositivo (su mobile) oppure WhatsApp/Web.</li>
   <li><strong>JSON:</strong> scarica gli eventi visibili in formato JSON.</li>
   <li><strong>Calendario ICS:</strong> scarica un file compatibile con i principali calendari (includendo eventi multi-giorno, note personali e solo link verificati).</li>
-  <li><strong>Stampa / PDF:</strong> apre la stampa del browser con layout chiaro ottimizzato (scegli “Salva come PDF” come destinazione).</li>
+  <li><strong>Stampa / PDF:</strong> apre la stampa del browser con layout chiaro ottimizzato (anche se ti trovi nella vista Mappa stampa automaticamente l’elenco delle schede; scegli “Salva come PDF” come destinazione).</li>
   <li><strong>Tema chiaro / scuro:</strong> si adatta automaticamente alle impostazioni del dispositivo e può essere cambiato in qualsiasi momento con il pulsante <strong>🌙 Scuro / ☀️ Chiaro</strong> in alto.</li>
 </ul>
 
@@ -100,7 +100,7 @@ code{background:var(--code-bg);padding:2px 5px;border-radius:4px}
   <li><strong>Archivio o preferiti vuoti su un altro dispositivo:</strong> i dati restano nel browser locale; usa <em>Esporta backup completo</em> e <em>Importa JSON / Backup</em> per trasferirli.</li>
 </ul>
 
-<p class="note"><strong>Privacy pratica:</strong> l’app salva chiave API, città, cache, preferiti e archivio esclusivamente nel browser locale. Usa il tuo dispositivo personale e non inserire mai la chiave API in file o repository pubblici.</p>
+<p class="note"><strong>Privacy pratica:</strong> l’app salva chiave API, città, cache, preferiti e archivio esclusivamente nel browser locale. Durante le ricerche vengono inviati a Google Gemini soltanto città, periodo, raggio e categorie cercate; gli indirizzi dei luoghi vengono inviati a Nominatim/OpenStreetMap per la geocodifica della mappa; Umami riceve solo il segnale anonimo <code>search_started</code> (senza chiave API, città o testo cercato). Usa il tuo dispositivo personale e non inserire mai la chiave API in file o repository pubblici.</p>
 </article>
 </body>
 </html>
